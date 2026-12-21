@@ -107,15 +107,13 @@ export default async function decorate(block) {
         cartItem,
         async (_updateData) => {
           // Show success message when mini-PDP updates item
-          const productName =
-            cartItem.name ||
-            cartItem.product?.name ||
-            placeholders?.Global?.CartUpdatedProductName;
-          const message =
-            placeholders?.Global?.CartUpdatedProductMessage?.replace(
-              "{product}",
-              productName,
-            );
+          const productName = cartItem.name
+            || cartItem.product?.name
+            || placeholders?.Global?.CartUpdatedProductName;
+          const message = placeholders?.Global?.CartUpdatedProductMessage?.replace(
+            "{product}",
+            productName,
+          );
 
           // Clear any existing notifications
           currentNotification?.remove();
@@ -175,8 +173,7 @@ export default async function decorate(block) {
   }
 
   // Render Containers
-  const createProductLink = (product) =>
-    getProductLink(product.url.urlKey, product.topLevelSku);
+  const createProductLink = (product) => getProductLink(product.url.urlKey, product.topLevelSku);
   await Promise.all([
     // Cart List
     provider.render(CartSummaryList, {
@@ -216,8 +213,8 @@ export default async function decorate(block) {
 
           // Edit Link
           if (
-            ctx.item?.itemType === "ConfigurableCartItem" &&
-            enableUpdatingProduct === "true"
+            ctx.item?.itemType === "ConfigurableCartItem"
+            && enableUpdatingProduct === "true"
           ) {
             const editLink = document.createElement("div");
             editLink.className = "cart-item-edit-link";
