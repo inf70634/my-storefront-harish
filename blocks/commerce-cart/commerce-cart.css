@@ -95,3 +95,32 @@
     flex-basis: auto;
   }
 }
+
+/* Free Shipping Message */
+.free-shipping-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 14px 18px;
+  margin: 10px 0;
+
+  background-color: #e8f5e9;
+  color: #1b5e20;
+
+  border: 1px solid #a5d6a7;
+  border-radius: 8px;
+
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .free-shipping-message {
+    padding: 12px;
+    font-size: 13px;
+  }
+}

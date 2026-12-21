@@ -1,58 +1,58 @@
-import { events } from '@dropins/tools/event-bus.js';
-import { render as provider } from '@dropins/storefront-cart/render.js';
-import * as Cart from '@dropins/storefront-cart/api.js';
-import { h } from '@dropins/tools/preact.js';
+import { events } from "@dropins/tools/event-bus.js";
+import { render as provider } from "@dropins/storefront-cart/render.js";
+import * as Cart from "@dropins/storefront-cart/api.js";
+import { h } from "@dropins/tools/preact.js";
 import {
   InLineAlert,
   Icon,
   Button,
   provider as UI,
-} from '@dropins/tools/components.js';
+} from "@dropins/tools/components.js";
 
 // Dropin Containers
-import CartSummaryList from '@dropins/storefront-cart/containers/CartSummaryList.js';
-import OrderSummary from '@dropins/storefront-cart/containers/OrderSummary.js';
-import EstimateShipping from '@dropins/storefront-cart/containers/EstimateShipping.js';
-import Coupons from '@dropins/storefront-cart/containers/Coupons.js';
-import GiftCards from '@dropins/storefront-cart/containers/GiftCards.js';
-import GiftOptions from '@dropins/storefront-cart/containers/GiftOptions.js';
-import { render as wishlistRender } from '@dropins/storefront-wishlist/render.js';
-import { WishlistToggle } from '@dropins/storefront-wishlist/containers/WishlistToggle.js';
-import { WishlistAlert } from '@dropins/storefront-wishlist/containers/WishlistAlert.js';
-import { tryRenderAemAssetsImage } from '@dropins/tools/lib/aem/assets.js';
+import CartSummaryList from "@dropins/storefront-cart/containers/CartSummaryList.js";
+import OrderSummary from "@dropins/storefront-cart/containers/OrderSummary.js";
+import EstimateShipping from "@dropins/storefront-cart/containers/EstimateShipping.js";
+import Coupons from "@dropins/storefront-cart/containers/Coupons.js";
+import GiftCards from "@dropins/storefront-cart/containers/GiftCards.js";
+import GiftOptions from "@dropins/storefront-cart/containers/GiftOptions.js";
+import { render as wishlistRender } from "@dropins/storefront-wishlist/render.js";
+import { WishlistToggle } from "@dropins/storefront-wishlist/containers/WishlistToggle.js";
+import { WishlistAlert } from "@dropins/storefront-wishlist/containers/WishlistAlert.js";
+import { tryRenderAemAssetsImage } from "@dropins/tools/lib/aem/assets.js";
 
 // API
-import { publishShoppingCartViewEvent } from '@dropins/storefront-cart/api.js';
+import { publishShoppingCartViewEvent } from "@dropins/storefront-cart/api.js";
 
 // Modal and Mini PDP
-import createMiniPDP from '../../scripts/components/commerce-mini-pdp/commerce-mini-pdp.js';
-import createModal from '../modal/modal.js';
+import createMiniPDP from "../../scripts/components/commerce-mini-pdp/commerce-mini-pdp.js";
+import createModal from "../modal/modal.js";
 
 // Initializers
-import '../../scripts/initializers/cart.js';
-import '../../scripts/initializers/wishlist.js';
+import "../../scripts/initializers/cart.js";
+import "../../scripts/initializers/wishlist.js";
 
-import { readBlockConfig } from '../../scripts/aem.js';
+import { readBlockConfig } from "../../scripts/aem.js";
 import {
   fetchPlaceholders,
   rootLink,
   getProductLink,
   renderCartItemPromotions,
-} from '../../scripts/commerce.js';
+} from "../../scripts/commerce.js";
 
 export default async function decorate(block) {
   // Configuration
   const {
-    'hide-heading': hideHeading = 'false',
-    'max-items': maxItems,
-    'hide-attributes': hideAttributes = '',
-    'enable-item-quantity-update': enableUpdateItemQuantity = 'false',
-    'enable-item-remove': enableRemoveItem = 'true',
-    'enable-estimate-shipping': enableEstimateShipping = 'false',
-    'start-shopping-url': startShoppingURL = '',
-    'checkout-url': checkoutURL = '',
-    'enable-updating-product': enableUpdatingProduct = 'false',
-    'undo-remove-item': undo = 'false',
+    "hide-heading": hideHeading = "false",
+    "max-items": maxItems,
+    "hide-attributes": hideAttributes = "",
+    "enable-item-quantity-update": enableUpdateItemQuantity = "false",
+    "enable-item-remove": enableRemoveItem = "true",
+    "enable-estimate-shipping": enableEstimateShipping = "false",
+    "start-shopping-url": startShoppingURL = "",
+    "checkout-url": checkoutURL = "",
+    "enable-updating-product": enableUpdatingProduct = "false",
+    "undo-remove-item": undo = "false",
   } = readBlockConfig(block);
 
   const placeholders = await fetchPlaceholders();
@@ -79,24 +79,24 @@ export default async function decorate(block) {
     <div class="cart__empty-cart"></div>
   `);
 
-  const $wrapper = fragment.querySelector('.cart__wrapper');
-  const $notification = fragment.querySelector('.cart__notification');
-  const $list = fragment.querySelector('.cart__list');
-  const $summary = fragment.querySelector('.cart__order-summary');
-  const $emptyCart = fragment.querySelector('.cart__empty-cart');
-  const $giftOptions = fragment.querySelector('.cart__gift-options');
-  const $rightColumn = fragment.querySelector('.cart__right-column');
+  const $wrapper = fragment.querySelector(".cart__wrapper");
+  const $notification = fragment.querySelector(".cart__notification");
+  const $list = fragment.querySelector(".cart__list");
+  const $summary = fragment.querySelector(".cart__order-summary");
+  const $emptyCart = fragment.querySelector(".cart__empty-cart");
+  const $giftOptions = fragment.querySelector(".cart__gift-options");
+  const $rightColumn = fragment.querySelector(".cart__right-column");
 
-  block.innerHTML = '';
+  block.innerHTML = "";
   block.appendChild(fragment);
 
   // Wishlist variables
-  const routeToWishlist = rootLink('/wishlist');
+  const routeToWishlist = rootLink("/wishlist");
 
   // Toggle Empty Cart
   function toggleEmptyCart(_state) {
-    $wrapper.removeAttribute('hidden');
-    $emptyCart.setAttribute('hidden', '');
+    $wrapper.removeAttribute("hidden");
+    $emptyCart.setAttribute("hidden", "");
   }
 
   // Handle Edit Button Click
@@ -107,24 +107,26 @@ export default async function decorate(block) {
         cartItem,
         async (_updateData) => {
           // Show success message when mini-PDP updates item
-          const productName = cartItem.name
-            || cartItem.product?.name
-            || placeholders?.Global?.CartUpdatedProductName;
-          const message = placeholders?.Global?.CartUpdatedProductMessage?.replace(
-            '{product}',
-            productName,
-          );
+          const productName =
+            cartItem.name ||
+            cartItem.product?.name ||
+            placeholders?.Global?.CartUpdatedProductName;
+          const message =
+            placeholders?.Global?.CartUpdatedProductMessage?.replace(
+              "{product}",
+              productName,
+            );
 
           // Clear any existing notifications
           currentNotification?.remove();
 
           currentNotification = await UI.render(InLineAlert, {
             heading: message,
-            type: 'success',
-            variant: 'primary',
-            icon: h(Icon, { source: 'CheckWithCircle' }),
-            'aria-live': 'assertive',
-            role: 'alert',
+            type: "success",
+            variant: "primary",
+            icon: h(Icon, { source: "CheckWithCircle" }),
+            "aria-live": "assertive",
+            role: "alert",
             onDismiss: () => {
               currentNotification?.remove();
             },
@@ -147,12 +149,12 @@ export default async function decorate(block) {
       currentModal = await createModal([miniPDPContent]);
 
       if (currentModal.block) {
-        currentModal.block.setAttribute('id', 'mini-pdp-modal');
+        currentModal.block.setAttribute("id", "mini-pdp-modal");
       }
 
       currentModal.showModal();
     } catch (error) {
-      console.error('Error opening mini PDP modal:', error);
+      console.error("Error opening mini PDP modal:", error);
 
       // Clear any existing notifications
       currentNotification?.remove();
@@ -160,11 +162,11 @@ export default async function decorate(block) {
       // Show error notification
       currentNotification = await UI.render(InLineAlert, {
         heading: placeholders?.Global?.ProductLoadError,
-        type: 'error',
-        variant: 'primary',
-        icon: h(Icon, { source: 'WarningWithCircle' }),
-        'aria-live': 'assertive',
-        role: 'alert',
+        type: "error",
+        variant: "primary",
+        icon: h(Icon, { source: "WarningWithCircle" }),
+        "aria-live": "assertive",
+        role: "alert",
         onDismiss: () => {
           currentNotification?.remove();
         },
@@ -173,24 +175,27 @@ export default async function decorate(block) {
   }
 
   // Render Containers
-  const createProductLink = (product) => getProductLink(product.url.urlKey, product.topLevelSku);
+  const createProductLink = (product) =>
+    getProductLink(product.url.urlKey, product.topLevelSku);
   await Promise.all([
     // Cart List
     provider.render(CartSummaryList, {
-      hideHeading: hideHeading === 'true',
+      hideHeading: hideHeading === "true",
       routeProduct: createProductLink,
-      routeEmptyCartCTA: startShoppingURL ? () => rootLink(startShoppingURL) : undefined,
+      routeEmptyCartCTA: startShoppingURL
+        ? () => rootLink(startShoppingURL)
+        : undefined,
       maxItems: parseInt(maxItems, 10) || undefined,
       attributesToHide: hideAttributes
-        .split(',')
+        .split(",")
         .map((attr) => attr.trim().toLowerCase()),
-      enableUpdateItemQuantity: enableUpdateItemQuantity === 'true',
-      enableRemoveItem: enableRemoveItem === 'true',
-      undo: undo === 'true',
+      enableUpdateItemQuantity: enableUpdateItemQuantity === "true",
+      enableRemoveItem: enableRemoveItem === "true",
+      undo: undo === "true",
       slots: {
         Thumbnail: (ctx) => {
           const { item, defaultImageProps } = ctx;
-          const anchorWrapper = document.createElement('a');
+          const anchorWrapper = document.createElement("a");
           anchorWrapper.href = createProductLink(item);
 
           tryRenderAemAssetsImage(ctx, {
@@ -210,18 +215,21 @@ export default async function decorate(block) {
           renderCartItemPromotions(ctx);
 
           // Edit Link
-          if (ctx.item?.itemType === 'ConfigurableCartItem' && enableUpdatingProduct === 'true') {
-            const editLink = document.createElement('div');
-            editLink.className = 'cart-item-edit-link';
+          if (
+            ctx.item?.itemType === "ConfigurableCartItem" &&
+            enableUpdatingProduct === "true"
+          ) {
+            const editLink = document.createElement("div");
+            editLink.className = "cart-item-edit-link";
 
             UI.render(Button, {
               children: placeholders?.Global?.CartEditButton,
               // Every cart item renders its own Edit button, so the accessible
               // name must include the product name to distinguish them.
-              'aria-label': `${placeholders?.Global?.CartEditButton} ${ctx.item.name}`,
-              variant: 'tertiary',
-              size: 'medium',
-              icon: h(Icon, { source: 'Edit' }),
+              "aria-label": `${placeholders?.Global?.CartEditButton} ${ctx.item.name}`,
+              variant: "tertiary",
+              size: "medium",
+              icon: h(Icon, { source: "Edit" }),
               onClick: () => handleEditButtonClick(ctx.item),
             })(editLink);
 
@@ -229,12 +237,12 @@ export default async function decorate(block) {
           }
 
           // Wishlist Button (if product is not configurable)
-          const $wishlistToggle = document.createElement('div');
-          $wishlistToggle.classList.add('cart__action--wishlist-toggle');
+          const $wishlistToggle = document.createElement("div");
+          $wishlistToggle.classList.add("cart__action--wishlist-toggle");
 
           wishlistRender.render(WishlistToggle, {
             product: ctx.item,
-            size: 'medium',
+            size: "medium",
             labelToWishlist: placeholders?.Global?.CartMoveToWishlist,
             labelWishlisted: placeholders?.Global?.CartRemoveFromWishlist,
             removeProdFromCart: Cart.updateProductsFromCart,
@@ -243,12 +251,12 @@ export default async function decorate(block) {
           ctx.appendChild($wishlistToggle);
 
           // Gift Options
-          const giftOptions = document.createElement('div');
+          const giftOptions = document.createElement("div");
 
           provider.render(GiftOptions, {
             item: ctx.item,
-            view: 'product',
-            dataSource: 'cart',
+            view: "product",
+            dataSource: "cart",
             handleItemsLoading: ctx.handleItemsLoading,
             handleItemsError: ctx.handleItemsError,
             onItemUpdate: ctx.onItemUpdate,
@@ -259,6 +267,12 @@ export default async function decorate(block) {
 
           ctx.appendChild(giftOptions);
         },
+        Heading: (ctx) => {
+          const message = document.createElement("div");
+          message.className = "free-shipping-message";
+          message.textContent = "Free shipping on orders over $50";
+          ctx.appendChild(message);
+        },
       },
     })($list),
 
@@ -267,21 +281,21 @@ export default async function decorate(block) {
       routeCheckout: checkoutURL ? () => rootLink(checkoutURL) : undefined,
       slots: {
         EstimateShipping: async (ctx) => {
-          if (enableEstimateShipping === 'true') {
-            const wrapper = document.createElement('div');
+          if (enableEstimateShipping === "true") {
+            const wrapper = document.createElement("div");
             await provider.render(EstimateShipping, {})(wrapper);
             ctx.replaceWith(wrapper);
           }
         },
         Coupons: (ctx) => {
-          const coupons = document.createElement('div');
+          const coupons = document.createElement("div");
 
           provider.render(Coupons)(coupons);
 
           ctx.appendChild(coupons);
         },
         GiftCards: (ctx) => {
-          const giftCards = document.createElement('div');
+          const giftCards = document.createElement("div");
 
           provider.render(GiftCards)(giftCards);
 
@@ -291,8 +305,8 @@ export default async function decorate(block) {
     })($summary),
 
     provider.render(GiftOptions, {
-      view: 'order',
-      dataSource: 'cart',
+      view: "order",
+      dataSource: "cart",
 
       slots: {
         SwatchImage: swatchImageSlot,
@@ -303,13 +317,13 @@ export default async function decorate(block) {
   let cartViewEventPublished = false;
   // Events
   events.on(
-    'cart/data',
+    "cart/data",
     (cartData) => {
       toggleEmptyCart(isCartEmpty(cartData));
 
       const isEmpty = !cartData || cartData.totalQuantity < 1;
-      $giftOptions.style.display = isEmpty ? 'none' : '';
-      $rightColumn.style.display = isEmpty ? 'none' : '';
+      $giftOptions.style.display = isEmpty ? "none" : "";
+      $rightColumn.style.display = isEmpty ? "none" : "";
 
       if (!cartViewEventPublished) {
         cartViewEventPublished = true;
@@ -319,7 +333,7 @@ export default async function decorate(block) {
     { eager: true },
   );
 
-  events.on('wishlist/alert', ({ action, item }) => {
+  events.on("wishlist/alert", ({ action, item }) => {
     wishlistRender.render(WishlistAlert, {
       action,
       item,
@@ -327,7 +341,7 @@ export default async function decorate(block) {
     })($notification);
 
     setTimeout(() => {
-      $notification.innerHTML = '';
+      $notification.innerHTML = "";
     }, 5000);
   });
 
@@ -343,7 +357,7 @@ function swatchImageSlot(ctx) {
   tryRenderAemAssetsImage(ctx, {
     alias: imageSwatchContext.label,
     imageProps: defaultImageProps,
-    wrapper: document.createElement('span'),
+    wrapper: document.createElement("span"),
 
     params: {
       width: defaultImageProps.width,
