@@ -13,6 +13,8 @@
 /* stylelint-disable no-empty-source */
 :root, .dropin-design {
   /* Adobe Commerce Dropin design tokens */
+  color-scheme: light;
+
   --color-brand-300: #6d6d6d;
   --color-brand-500: #454545;
   --color-brand-600: #383838;
@@ -128,6 +130,39 @@
   --type-fixed-font-family: adobe-clean, "Roboto Mono", menlo, consolas, "Liberation Mono", monospace, system-ui, sans-serif;
   --background-color: var(--color-neutral-50);
   --nav-height: 6.4rem;
+}
+
+:root[data-theme='dark'],
+:root[data-theme='dark'] .dropin-design {
+  color-scheme: dark;
+
+  --color-brand-300: #bdbdbd;
+  --color-brand-500: #dedede;
+  --color-brand-600: #eee;
+  --color-brand-700: #fff;
+  --color-neutral-50: #1b1b1b;
+  --color-neutral-100: #222;
+  --color-neutral-200: #2b2b2b;
+  --color-neutral-300: #383838;
+  --color-neutral-400: #4a4a4a;
+  --color-neutral-500: #666;
+  --color-neutral-600: #8f8f8f;
+  --color-neutral-700: #b8b8b8;
+  --color-neutral-800: #dedede;
+  --color-neutral-900: #f5f5f5;
+  --color-positive-200: #1d2b1d;
+  --color-positive-500: #5f9160;
+  --color-positive-800: #9ccc93;
+  --color-informational-200: #22253b;
+  --color-informational-500: #6978d9;
+  --color-informational-800: #aab4ff;
+  --color-warning-200: #352619;
+  --color-warning-500: #e79f5c;
+  --color-warning-800: #ffc184;
+  --color-alert-200: #351f1f;
+  --color-alert-500: #db7070;
+  --color-alert-800: #ff9a9a;
+  --background-color: var(--color-neutral-50);
 }
 
 /* fallback font */

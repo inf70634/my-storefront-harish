@@ -19,6 +19,64 @@ import renderSellerAssistedBuyingBanner from './renderSellerAssistedBuyingBanner
 const isDesktop = window.matchMedia('(min-width: 900px)');
 
 const labels = await fetchPlaceholders();
+const THEME_STORAGE_KEY = 'storefront-theme';
+const systemThemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+function addThemeToggle(navTools) {
+  const wrapper = document.createElement('div');
+  wrapper.className = 'theme-toggle-wrapper nav-tools-wrapper';
+
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'nav-theme-button';
+  wrapper.appendChild(button);
+  navTools.appendChild(wrapper);
+
+  let savedPreference;
+  try {
+    savedPreference = window.localStorage.getItem(THEME_STORAGE_KEY);
+  } catch (error) {
+    console.warn('Could not read the saved theme preference.', error);
+  }
+
+  let hasSavedPreference = savedPreference === 'light' || savedPreference === 'dark';
+  let hasManualSelection = false;
+  let currentTheme = document.documentElement.dataset.theme
+    || (systemThemeQuery.matches ? 'dark' : 'light');
+
+  const updateTheme = (theme) => {
+    currentTheme = theme;
+    document.documentElement.dataset.theme = theme;
+    button.innerHTML = theme === 'dark'
+      ? '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>'
+      : '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"></path></svg>';
+    button.setAttribute(
+      'aria-label',
+      `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`,
+    );
+    button.setAttribute('aria-pressed', String(theme === 'dark'));
+  };
+
+  button.addEventListener('click', () => {
+    const theme = currentTheme === 'dark' ? 'light' : 'dark';
+    updateTheme(theme);
+    hasManualSelection = true;
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+      hasSavedPreference = true;
+    } catch (error) {
+      console.warn('Could not save the theme preference.', error);
+    }
+  });
+
+  systemThemeQuery.addEventListener('change', (event) => {
+    if (!hasSavedPreference && !hasManualSelection) {
+      updateTheme(event.matches ? 'dark' : 'light');
+    }
+  });
+
+  updateTheme(currentTheme);
+}
 
 const overlay = document.createElement('div');
 overlay.classList.add('overlay');
@@ -544,6 +602,7 @@ export default async function decorate(block) {
     </div>`);
 
   navTools.append(authFrag);
+  addThemeToggle(navTools);
 
   const authPanel = navTools.querySelector('.nav-auth-menu-panel');
   const authButton = navTools.querySelector('.nav-dropdown-button');
@@ -562,7 +621,7 @@ export default async function decorate(block) {
       authDropinContainer.style.display = 'block';
       authButton.innerHTML = `
         <svg width="25" height="25" viewBox="0 0 24 24" aria-label="My Account">
-          <g fill="none" stroke="#000000" stroke-width="1.5">
+          <g fill="none" stroke="currentColor" stroke-width="1.5">
             <circle cx="12" cy="6" r="4"></circle>
             <path d="M20 17.5c0 2.485 0 4.5-8 4.5s-8-2.015-8-4.5S7.582 13 12 13s8 2.015 8 4.5Z"></path>
           </g>

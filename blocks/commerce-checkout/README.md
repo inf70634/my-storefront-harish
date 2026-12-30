@@ -24,6 +24,7 @@ No localStorage keys are used by this block. -->
 
 - `events.on('authenticated', callback)` - Handles user authentication state changes
 - `events.on('cart/initialized', callback)` - Handles cart initialization with eager loading
+- `events.on('cart/data', callback)` - Updates the free-shipping message in the checkout heading when the cart total changes
 - `events.on('checkout/initialized', callback)` - Handles checkout initialization with eager loading
 - `events.on('checkout/updated', callback)` - Handles checkout data updates
 - `events.on('checkout/values', callback)` - Handles checkout form value changes
@@ -44,6 +45,7 @@ No localStorage keys are used by this block. -->
 - **Out of Stock**: When items are out of stock, shows out of stock message with cart update options
 - **Order Confirmation**: After successful order placement, transitions to order confirmation view
 - **Promotions**: Order summary line items show applicable discount/promotion rule labels beneath their details
+- **Free Shipping**: The checkout heading displays the `Checkout.FreeShipping.message` placeholder from `placeholders/checkout.json` when the cart total is $50 or less and hides it when the total exceeds $50
 
 ### User Interaction Flows
 

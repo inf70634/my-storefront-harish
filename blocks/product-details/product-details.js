@@ -169,6 +169,7 @@ export default async function decorate(block) {
       peak: false,
       gap: 'small',
       loop: false,
+      zoom: { closeButton: true },
       videos: true, // Display videos if available
       imageParams: {
         ...IMAGES_SIZES,
@@ -184,6 +185,7 @@ export default async function decorate(block) {
       peak: true,
       gap: 'small',
       loop: false,
+      zoom: { closeButton: true },
       videos: true, // Display videos if available
       imageParams: {
         ...IMAGES_SIZES,

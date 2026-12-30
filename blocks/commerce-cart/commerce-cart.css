@@ -103,14 +103,18 @@
   justify-content: center;
   padding: 14px 18px;
   margin: 10px 0;
-  background-color: #e8f5e9;
-  color: #1b5e20;
-  border: 1px solid #a5d6a7;
+  background-color: var(--color-positive-200);
+  color: var(--color-positive-800);
+  border: 1px solid var(--color-positive-500);
   border-radius: 8px;
   font-size: 14px;
   font-weight: 600;
   line-height: 1.5;
   text-align: center;
+}
+
+.free-shipping-message[hidden] {
+  display: none;
 }
 
 /* Mobile Responsive */

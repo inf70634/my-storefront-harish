@@ -16,7 +16,7 @@ No URL parameters are directly read by the header block.
 
 ### Local Storage
 
-No localStorage keys are used directly by this block. Authentication and cart state are managed through the event bus (`authenticated` event) and cookies (firstname cookie for display name).
+The `storefront-theme` key stores the selected light or dark theme. When no selection is saved, the site follows the operating system theme.
 
 ### Events
 
@@ -52,7 +52,7 @@ The block reads the following metadata tags:
 The header creates three main sections from the nav fragment:
 1. **Brand Section**: Logo and brand link
 2. **Navigation Sections**: Main menu with dropdown support and submenu structure
-3. **Tools Section**: Wishlist, mini cart, search, and authentication controls
+3. **Tools Section**: Wishlist, mini cart, search, authentication, and theme controls
 
 ### User Interaction Flows
 
@@ -94,6 +94,11 @@ The header creates three main sections from the nav fragment:
    - Special redirects on logout: checkout → cart, customer pages → login, order details → home
    - All other pages simply reload to reflect the logged-out state
 3. **User Display**: Button reflects auth state via `events.on('authenticated', ..., { eager: true })` — shows "Hi, {firstname}" when authenticated, SVG icon otherwise. Authenticated users opening the panel incur no additional network request
+
+#### Theme
+1. The theme toggle is available in the global header on all pages
+2. The initial theme follows the operating system unless a theme has previously been selected
+3. Selecting light or dark mode applies it across the storefront and persists the choice in local storage
 
 #### Seller Assisted Buying Banner
 1. **Display Conditions**: Banner appears when user is authenticated and `auth_dropin_admin_session` cookie is present

@@ -4,6 +4,20 @@
   move-to-http-header="true"
 />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script nonce="aem">
+  (() => {
+    let preference;
+    try {
+      preference = window.localStorage.getItem('storefront-theme');
+    } catch (error) {
+      console.warn('Could not read the saved theme preference.', error);
+    }
+
+    document.documentElement.dataset.theme = preference === 'light' || preference === 'dark'
+      ? preference
+      : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  })();
+</script>
 <script nonce="aem" type="speculationrules">
     {
         "prerender": [{

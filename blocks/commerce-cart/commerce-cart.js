@@ -55,7 +55,7 @@ export default async function decorate(block) {
     "undo-remove-item": undo = "false",
   } = readBlockConfig(block);
 
-  const placeholders = await fetchPlaceholders();
+  const placeholders = await fetchPlaceholders("placeholders/checkout.json");
 
   const _cart = Cart.getCartDataFromCache();
 
@@ -92,6 +92,7 @@ export default async function decorate(block) {
 
   // Wishlist variables
   const routeToWishlist = rootLink("/wishlist");
+  let freeShippingMessage;
 
   // Toggle Empty Cart
   function toggleEmptyCart(_state) {
@@ -265,10 +266,14 @@ export default async function decorate(block) {
           ctx.appendChild(giftOptions);
         },
         Heading: (ctx) => {
-          const message = document.createElement("div");
-          message.className = "free-shipping-message";
-          message.textContent = "Free shipping on orders over $50";
-          ctx.appendChild(message);
+          const freeShippingMessageText = placeholders?.Checkout?.FreeShipping?.message;
+          if (freeShippingMessageText) {
+            freeShippingMessage = document.createElement("div");
+            freeShippingMessage.className = "free-shipping-message";
+            freeShippingMessage.textContent = freeShippingMessageText;
+            freeShippingMessage.hidden = true;
+            ctx.appendChild(freeShippingMessage);
+          }
         },
       },
     })($list),
@@ -321,6 +326,13 @@ export default async function decorate(block) {
       const isEmpty = !cartData || cartData.totalQuantity < 1;
       $giftOptions.style.display = isEmpty ? "none" : "";
       $rightColumn.style.display = isEmpty ? "none" : "";
+
+      const total = cartData?.total?.includingTax?.value;
+      if (freeShippingMessage) {
+        freeShippingMessage.hidden = typeof total !== "number"
+          || !Number.isFinite(total)
+          || total > 50;
+      }
 
       if (!cartViewEventPublished) {
         cartViewEventPublished = true;

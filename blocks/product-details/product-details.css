@@ -32,17 +32,25 @@
 }
 
 .product-details__gallery .pdp-carousel {
+  height: 60vh;
   max-height: 60vh;
 }
 
+.product-details__gallery .pdp-carousel__wrapper,
+.product-details__gallery .pdp-carousel__slide {
+  min-height: 0;
+  max-height: 100%;
+}
+
 .product-details__gallery .pdp-carousel--thumbnailsRow {
+  height: 80vh;
   max-height: 80vh;
 }
 
 .product-details__gallery .pdp-overlay__content .pdp-carousel,
-.product-details__gallery .pdp-overlay__content .pdp-carousel--thumbnailsRow
-{
-  max-height: unset;;
+.product-details__gallery .pdp-overlay__content .pdp-carousel--thumbnailsRow {
+  height: auto;
+  max-height: unset;
 }
 
 

@@ -7,6 +7,10 @@
     {
       "Key": "Checkout.Summary.Edit",
       "Value": "Edit"
+    },
+    {
+      "Key": "Checkout.FreeShipping.message",
+      "Value": "Free shipping on orders over $50"
     }
   ]
 }

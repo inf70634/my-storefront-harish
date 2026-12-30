@@ -65,7 +65,7 @@ import {
   TERMS_AND_CONDITIONS_FORM_NAME,
 } from './constants.js';
 
-import { rootLink } from '../../scripts/commerce.js';
+import { fetchPlaceholders, rootLink } from '../../scripts/commerce.js';
 
 // Initializers
 import '../../scripts/initializers/account.js';
@@ -229,6 +229,28 @@ export default async function decorate(block) {
 
     renderGiftOptions($giftOptions),
   ]);
+
+  const checkoutPlaceholders = await fetchPlaceholders('placeholders/checkout.json');
+  const freeShippingMessageText = checkoutPlaceholders?.Checkout?.FreeShipping?.message;
+  let freeShippingMessage;
+
+  if (freeShippingMessageText) {
+    freeShippingMessage = document.createElement('p');
+    freeShippingMessage.className = 'checkout__free-shipping-message';
+    freeShippingMessage.textContent = freeShippingMessageText;
+    freeShippingMessage.setAttribute('role', 'status');
+    freeShippingMessage.hidden = true;
+    $heading.appendChild(freeShippingMessage);
+  }
+
+  events.on('cart/data', (data) => {
+    const total = data?.total?.includingTax?.value;
+    if (freeShippingMessage) {
+      freeShippingMessage.hidden = typeof total !== 'number'
+        || !Number.isFinite(total)
+        || total > 50;
+    }
+  }, { eager: true });
 
   async function initializeCheckout(data) {
     await initReCaptcha(0);

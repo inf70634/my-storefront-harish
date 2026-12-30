@@ -31,6 +31,10 @@
     gap: var(--spacing-xsmall);
 }
 
+.checkout__heading .checkout__free-shipping-message {
+    margin: 0;
+}
+
 .checkout__shipping-form {
     padding-top: var(--spacing-xbig);
     border-top: var(--shape-border-width-3) solid var(--color-neutral-400);
